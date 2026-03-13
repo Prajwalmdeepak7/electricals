@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Godown Circuit — School Science Exhibition</title>
+    <meta name="description" content="An interactive exhibition about the Godown Circuit. See how two-way switches control three bulbs using one main switch. Simple, visual, and fun!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated circuit-board background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Electric arc decoration -->
+    <div class="arc-deco arc-deco-1"></div>
+    <div class="arc-deco arc-deco-2"></div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  HERO                                           -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <header class="hero" id="hero">
+        <h1 class="hero-title">
+            The <span class="gradient-text">Godown</span> Circuit
+        </h1>
+        <p class="hero-subtitle">
+            A clever electrical wiring technique that uses <strong>two-way switches</strong> to control multiple lights from a single power line — so only one bulb glows at a time.
+        </p>
+
+        <!-- Floating formula decorations -->
+        <div class="formula formula-1">V = IR</div>
+        <div class="formula formula-2">P = VI</div>
+        <div class="formula formula-3">I = Q/t</div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  WHAT IS IT?                                    -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="what" class="content-section">
+        <div class="content-card glass-card">
+            <div class="card-icon-float">💡</div>
+            <div class="section-label">Understanding the Basics</div>
+            <h2 class="section-title">What is a Godown Circuit?</h2>
+            <p class="content-text">
+                A <strong>Godown Circuit</strong> is a type of electrical wiring used to control <em>multiple lights</em> from a sequence of switches. The word <strong>"godown"</strong> means a large storage building or warehouse.
+            </p>
+            <p class="content-text">
+                In a long hallway with many sections, you don't want <em>all</em> the lights burning at the same time. This circuit lets you turn on the light you need and makes sure the others stay off — saving electricity.
+            </p>
+            <div class="highlight-box">
+                <div class="highlight-icon-wrap">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div>
+                    <p><strong>Key Idea:</strong> One main switch controls the power supply. Two-way switches (SPDT) decide <em>which</em> bulb gets the current. Only one bulb glows at any time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  SIMULATION                                     -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="simulation" class="simulation-section">
+        <div class="section-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Interactive Demo
+        </div>
+        <h2 class="section-title">Digital Circuit Simulation</h2>
+        <p class="section-desc">Click the switches to control the circuit. The <strong class="text-red">Phase (+)</strong> wire flows through the switches, and the <strong class="text-grey">Neutral (−)</strong> wire is connected to every bulb at the top.</p>
+
+        <div class="sim-container">
+            <!-- Status Panel -->
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="status-label">CIRCUIT</span>
+                    <span class="status-value" id="circuit-status">OPEN</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">ACTIVE BULB</span>
+                    <span class="status-value" id="active-bulb-status">NONE</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">CURRENT FLOW</span>
+                    <span class="status-value" id="current-status">0 mA</span>
+                </div>
+            </div>
+
+            <!-- Circuit Diagram (SVG) -->
+            <div class="circuit-diagram-wrapper">
+                <svg id="circuit-svg" viewBox="0 0 900 420" class="circuit-svg" xmlns="http://www.w3.org/2000/svg">
+                    
+                    <!-- ─── NEUTRAL WIRE (top, horizontal) ─── -->
+                    <line x1="50" y1="40" x2="850" y2="40" stroke="#64748b" stroke-width="3" class="wire neutral-main"/>
+                    <text x="55" y="28" fill="#94a3b8" font-size="11" font-family="JetBrains Mono" font-weight="500">NEUTRAL (−)</text>
+                    <!-- Neutral symbol -->
+                    <circle cx="38" cy="40" r="8" fill="none" stroke="#64748b" stroke-width="2"/>
+                    <text x="34" y="44" fill="#94a3b8" font-size="11" font-weight="700">−</text>
+
+                    <!-- Neutral drop wires to each bulb -->
+                    <line x1="220" y1="40" x2="220" y2="90" stroke="#64748b" stroke-width="2.5" class="wire neutral-drop-1"/>
+                    <line x1="450" y1="40" x2="450" y2="90" stroke="#64748b" stroke-width="2.5" class="wire neutral-drop-2"/>
+                    <line x1="700" y1="40" x2="700" y2="90" stroke="#64748b" stroke-width="2.5" class="wire neutral-drop-3"/>
+
+                    <!-- ─── BULB 1 ─── -->
+                    <g id="bulb-group-1" class="bulb-group" transform="translate(220, 130)">
+                        <circle class="bulb-glow" cx="0" cy="0" r="45" fill="none" opacity="0"/>
+                        <circle class="bulb-outer" cx="0" cy="0" r="28" fill="#111827" stroke="#334155" stroke-width="2"/>
+                        <circle class="bulb-inner" cx="0" cy="0" r="20" fill="#1a1a2e" stroke="#3b3b5c" stroke-width="1"/>
+                        <!-- Filament -->
+                        <path class="filament" d="M-8,8 Q-4,-10 0,5 Q4,-10 8,8" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+                        <!-- Screw base -->
+                        <rect x="-10" y="28" width="20" height="10" rx="2" fill="#475569"/>
+                        <line x1="-10" y1="32" x2="10" y2="32" stroke="#334155" stroke-width="1"/>
+                        <line x1="-10" y1="35" x2="10" y2="35" stroke="#334155" stroke-width="1"/>
+                        <!-- Label -->
+                        <text x="0" y="56" text-anchor="middle" fill="#64748b" font-size="11" font-family="JetBrains Mono" font-weight="600">BULB 1</text>
+                    </g>
+                    <!-- Wire from Bulb 1 bottom to phase junction -->
+                    <line x1="220" y1="168" x2="220" y2="310" stroke="#334155" stroke-width="2" class="wire phase-to-bulb-1" stroke-dasharray="0"/>
+
+                    <!-- ─── BULB 2 ─── -->
+                    <g id="bulb-group-2" class="bulb-group" transform="translate(450, 130)">
+                        <circle class="bulb-glow" cx="0" cy="0" r="45" fill="none" opacity="0"/>
+                        <circle class="bulb-outer" cx="0" cy="0" r="28" fill="#111827" stroke="#334155" stroke-width="2"/>
+                        <circle class="bulb-inner" cx="0" cy="0" r="20" fill="#1a1a2e" stroke="#3b3b5c" stroke-width="1"/>
+                        <path class="filament" d="M-8,8 Q-4,-10 0,5 Q4,-10 8,8" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+                        <rect x="-10" y="28" width="20" height="10" rx="2" fill="#475569"/>
+                        <line x1="-10" y1="32" x2="10" y2="32" stroke="#334155" stroke-width="1"/>
+                        <line x1="-10" y1="35" x2="10" y2="35" stroke="#334155" stroke-width="1"/>
+                        <text x="0" y="56" text-anchor="middle" fill="#64748b" font-size="11" font-family="JetBrains Mono" font-weight="600">BULB 2</text>
+                    </g>
+                    <line x1="450" y1="168" x2="450" y2="310" stroke="#334155" stroke-width="2" class="wire phase-to-bulb-2" stroke-dasharray="0"/>
+
+                    <!-- ─── BULB 3 ─── -->
+                    <g id="bulb-group-3" class="bulb-group" transform="translate(700, 130)">
+                        <circle class="bulb-glow" cx="0" cy="0" r="45" fill="none" opacity="0"/>
+                        <circle class="bulb-outer" cx="0" cy="0" r="28" fill="#111827" stroke="#334155" stroke-width="2"/>
+                        <circle class="bulb-inner" cx="0" cy="0" r="20" fill="#1a1a2e" stroke="#3b3b5c" stroke-width="1"/>
+                        <path class="filament" d="M-8,8 Q-4,-10 0,5 Q4,-10 8,8" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+                        <rect x="-10" y="28" width="20" height="10" rx="2" fill="#475569"/>
+                        <line x1="-10" y1="32" x2="10" y2="32" stroke="#334155" stroke-width="1"/>
+                        <line x1="-10" y1="35" x2="10" y2="35" stroke="#334155" stroke-width="1"/>
+                        <text x="0" y="56" text-anchor="middle" fill="#64748b" font-size="11" font-family="JetBrains Mono" font-weight="600">BULB 3</text>
+                    </g>
+                    <line x1="700" y1="168" x2="700" y2="310" stroke="#334155" stroke-width="2" class="wire phase-to-bulb-3" stroke-dasharray="0"/>
+
+                    <!-- ─── PHASE WIRE (bottom, horizontal) ─── -->
+                    <line x1="50" y1="380" x2="100" y2="380" stroke="#ef4444" stroke-width="3" class="wire phase-main-in"/>
+                    <text x="55" y="405" fill="#ef4444" font-size="11" font-family="JetBrains Mono" font-weight="500">PHASE (+)</text>
+                    <!-- Phase symbol -->
+                    <circle cx="38" cy="380" r="8" fill="none" stroke="#ef4444" stroke-width="2"/>
+                    <text x="34" y="384" fill="#ef4444" font-size="11" font-weight="700">+</text>
+
+                    <!-- ─── SWITCH 1 (SPST — Main Switch) ─── -->
+                    <g id="switch-1-group" class="switch-group" transform="translate(140, 380)">
+                        <!-- Switch body -->
+                        <rect x="-30" y="-18" width="60" height="36" rx="6" fill="#111827" stroke="#334155" stroke-width="2" class="switch-body"/>
+                        <!-- Fixed contact -->
+                        <circle cx="-15" cy="0" r="4" fill="#ef4444" class="contact-fixed"/>
+                        <!-- Moving contact -->
+                        <line id="sw1-arm" x1="-15" y1="0" x2="15" y2="-12" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" class="switch-arm"/>
+                        <circle cx="15" cy="0" r="4" fill="#475569" class="contact-open"/>
+                        <!-- Label -->
+                        <text x="0" y="32" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono" font-weight="600">SW 1 (SPST)</text>
+                        <text id="sw1-label" x="0" y="46" text-anchor="middle" fill="#64748b" font-size="9" font-family="JetBrains Mono">Main Switch</text>
+                    </g>
+                    <!-- Wire from SW1 output to SW2 -->
+                    <line x1="170" y1="380" x2="290" y2="380" stroke="#334155" stroke-width="2.5" class="wire phase-sw1-to-sw2"/>
+
+                    <!-- ─── SWITCH 2 (SPDT — Two-Way) ─── -->
+                    <g id="switch-2-group" class="switch-group" transform="translate(340, 360)">
+                        <!-- Switch body -->
+                        <rect x="-40" y="-25" width="80" height="60" rx="6" fill="#111827" stroke="#334155" stroke-width="2" class="switch-body"/>
+                        <!-- Common terminal (C) -->
+                        <circle cx="-20" cy="10" r="4" fill="#ef4444" class="contact-common"/>
+                        <text x="-20" y="28" text-anchor="middle" fill="#64748b" font-size="8" font-family="JetBrains Mono">C</text>
+                        <!-- L1 terminal (up — to Bulb 1) -->
+                        <circle cx="20" cy="-8" r="4" fill="#2563eb" class="contact-l1"/>
+                        <text x="20" y="-14" text-anchor="middle" fill="#60a5fa" font-size="8" font-family="JetBrains Mono">L1</text>
+                        <!-- L2 terminal (down — to SW3) -->
+                        <circle cx="20" cy="28" r="4" fill="#a855f7" class="contact-l2"/>
+                        <text x="20" y="44" text-anchor="middle" fill="#c084fc" font-size="8" font-family="JetBrains Mono">L2</text>
+                        <!-- Switch arm -->
+                        <line id="sw2-arm" x1="-20" y1="10" x2="20" y2="-8" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" class="switch-arm"/>
+                        <!-- Label -->
+                        <text x="0" y="62" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono" font-weight="600">SW 2 (SPDT)</text>
+                    </g>
+
+                    <!-- Wire from SW2-L1 up to Bulb 1 -->
+                    <polyline points="360,352 380,352 380,310 220,310" fill="none" stroke="#334155" stroke-width="2" class="wire sw2-l1-to-bulb1"/>
+                    <!-- Wire from SW2-L2 right to SW3 -->
+                    <line x1="360" y1="388" x2="530" y2="388" fill="none" stroke="#334155" stroke-width="2" class="wire sw2-l2-to-sw3"/>
+
+                    <!-- ─── SWITCH 3 (SPDT — Two-Way) ─── -->
+                    <g id="switch-3-group" class="switch-group" transform="translate(580, 368)">
+                        <!-- Switch body -->
+                        <rect x="-40" y="-25" width="80" height="60" rx="6" fill="#111827" stroke="#334155" stroke-width="2" class="switch-body"/>
+                        <!-- Common terminal (C) -->
+                        <circle cx="-20" cy="10" r="4" fill="#ef4444" class="contact-common"/>
+                        <text x="-20" y="28" text-anchor="middle" fill="#64748b" font-size="8" font-family="JetBrains Mono">C</text>
+                        <!-- L1 terminal (to Bulb 2) -->
+                        <circle cx="20" cy="-8" r="4" fill="#2563eb" class="contact-l1"/>
+                        <text x="20" y="-14" text-anchor="middle" fill="#60a5fa" font-size="8" font-family="JetBrains Mono">L1</text>
+                        <!-- L2 terminal (to Bulb 3) -->
+                        <circle cx="20" cy="28" r="4" fill="#a855f7" class="contact-l2"/>
+                        <text x="20" y="44" text-anchor="middle" fill="#c084fc" font-size="8" font-family="JetBrains Mono">L2</text>
+                        <!-- Switch arm -->
+                        <line id="sw3-arm" x1="-20" y1="10" x2="20" y2="-8" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" class="switch-arm"/>
+                        <!-- Label -->
+                        <text x="0" y="62" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono" font-weight="600">SW 3 (SPDT)</text>
+                    </g>
+
+                    <!-- Wire from SW3-L1 up to Bulb 2 -->
+                    <polyline points="600,360 620,360 620,310 450,310" fill="none" stroke="#334155" stroke-width="2" class="wire sw3-l1-to-bulb2"/>
+                    <!-- Wire from SW3-L2 to Bulb 3 -->
+                    <polyline points="600,396 700,396 700,310" fill="none" stroke="#334155" stroke-width="2" class="wire sw3-l2-to-bulb3"/>
+
+                    <!-- Electron flow indicators (animated dots) -->
+                    <circle id="electron-1" r="3" fill="#facc15" opacity="0" class="electron"/>
+                    <circle id="electron-2" r="3" fill="#facc15" opacity="0" class="electron"/>
+                    <circle id="electron-3" r="3" fill="#facc15" opacity="0" class="electron"/>
+
+                </svg>
+            </div>
+
+            <!-- Switch Controls -->
+            <div class="switch-controls">
+                <button class="switch-btn" id="ctrl-sw1" onclick="toggleMainSwitch()">
+                    <div class="switch-toggle-track">
+                        <div class="switch-toggle-thumb"></div>
+                    </div>
+                    <div class="switch-info">
+                        <span class="switch-name">Main Switch (SW1)</span>
+                        <span class="switch-type">SPST — On/Off</span>
+                    </div>
+                    <span class="switch-state-badge" id="sw1-state-badge">OFF</span>
+                </button>
+
+                <button class="switch-btn twoway" id="ctrl-sw2" onclick="toggleTwoWay(2)">
+                    <div class="switch-rocker">
+                        <span class="rocker-label rocker-l1 active">L1</span>
+                        <div class="rocker-indicator"></div>
+                        <span class="rocker-label rocker-l2">L2</span>
+                    </div>
+                    <div class="switch-info">
+                        <span class="switch-name">Two-Way Switch (SW2)</span>
+                        <span class="switch-type">SPDT — L1 / L2</span>
+                    </div>
+                    <span class="switch-state-badge twoway-badge" id="sw2-state-badge">L1</span>
+                </button>
+
+                <button class="switch-btn twoway" id="ctrl-sw3" onclick="toggleTwoWay(3)">
+                    <div class="switch-rocker">
+                        <span class="rocker-label rocker-l1 active">L1</span>
+                        <div class="rocker-indicator"></div>
+                        <span class="rocker-label rocker-l2">L2</span>
+                    </div>
+                    <div class="switch-info">
+                        <span class="switch-name">Two-Way Switch (SW3)</span>
+                        <span class="switch-type">SPDT — L1 / L2</span>
+                    </div>
+                    <span class="switch-state-badge twoway-badge" id="sw3-state-badge">L1</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  HOW IT WORKS                                   -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="how" class="content-section">
+        <div class="content-card glass-card">
+            <div class="card-icon-float">⚙️</div>
+            <div class="section-label">Step by Step</div>
+            <h2 class="section-title">How it Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Close the Main Switch</h3>
+                    <p class="step-desc">Switch 1 is a basic <strong>SPST</strong> (single-pole, single-throw) switch. When you turn it <span class="text-green">ON</span>, the circuit closes and current from the <span class="text-red">Phase (+)</span> wire can flow into the circuit.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Two-Way Switch 2 Decides</h3>
+                    <p class="step-desc">Switch 2 is a <strong>SPDT</strong> (two-way) switch. If the arm is on <span class="text-blue">L1</span>, the current reaches <strong>Bulb 1</strong> and it turns on. If the arm is on <span class="text-purple">L2</span>, the current gets redirected to Switch 3 instead.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Two-Way Switch 3 Controls the Rest</h3>
+                    <p class="step-desc">Switch 3 is also <strong>SPDT</strong>. When the arm is at <span class="text-blue">L1</span>, <strong>Bulb 2</strong> lights up. When it's at <span class="text-purple">L2</span>, <strong>Bulb 3</strong> lights up. The Neutral (−) wire completes the circuit from above.</p>
+                </div>
+            </div>
+            <div class="wire-legend">
+                <div class="legend-item">
+                    <span class="legend-swatch phase-swatch"></span>
+                    <span>Phase (Live) Wire — <strong class="text-red">Red</strong></span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-swatch neutral-swatch"></span>
+                    <span>Neutral Wire — <strong style="color:#94a3b8;">Black / Grey</strong></span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-swatch l1-swatch"></span>
+                    <span>L1 Terminal — <strong class="text-blue">Blue</strong></span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-swatch l2-swatch"></span>
+                    <span>L2 Terminal — <strong class="text-purple">Purple</strong></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  WHY USE IT?                                    -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="why" class="content-section">
+        <div class="content-card glass-card">
+            <div class="card-icon-float">🔋</div>
+            <div class="section-label">The Benefits</div>
+            <h2 class="section-title">Why Use a Godown Circuit?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <h3 class="benefit-title">Saves Electricity</h3>
+                    <p class="benefit-desc">Only one bulb is powered at a time. No wasted energy on areas that don't need lighting.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3 class="benefit-title">Safety First</h3>
+                    <p class="benefit-desc">You always have light exactly where you are. No walking through dark corridors.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a1 1 0 0 0 0-1.4l-1.6-1.6a1 1 0 0 0-1.4 0L14.7 6.3z"/><path d="M9.1 11.9l-6.4 6.4a2 2 0 0 0 0 2.8l.7.7a2 2 0 0 0 2.8 0l6.4-6.4"/><path d="M8 2l1.5 1.5"/><path d="M14.5 8L16 9.5"/><path d="M2 8l1.5-1.5"/><path d="M8.5 14.5L10 16"/></svg>
+                    </div>
+                    <h3 class="benefit-title">Simple Wiring</h3>
+                    <p class="benefit-desc">Uses basic SPST and SPDT switches — no computers, no fancy electronics needed.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h3 class="benefit-title">Eco-Friendly</h3>
+                    <p class="benefit-desc">Less electricity use means fewer carbon emissions. A small wiring trick that helps the planet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  FOOTER                                         -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <footer class="site-footer">
+        <div class="footer-main">
+            <p>Class 9 Electricals Skill</p>
+        </div>
+        <div class="easter-egg" title="You found the easter egg!">
+            <p>Built by EDA (Euclid Doraiswamy Alliance)</p>
+            <p>Approved by The Company Sarkara</p>
+            <p>All Hail Lord Prajwal the Great</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
